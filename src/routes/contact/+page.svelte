@@ -23,14 +23,22 @@
 <div class="pt-24 pb-12 max-w-7xl mx-auto w-full px-6 md:px-12">
   <section id="contact" class="py-12 w-full">
     <!-- Contact card -->
-    <div class="rounded-2xl border border-violet-500/10 bg-[#0c0d21]/30 p-8 sm:p-12">
+    <div
+      class="rounded-2xl border border-violet-500/10 bg-[#0c0d21]/30 p-8 sm:p-12"
+    >
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
         <!-- Left card block -->
-        <div class="lg:col-span-5 flex flex-col justify-between text-left space-y-8">
+        <div
+          class="lg:col-span-5 flex flex-col justify-between text-left space-y-8"
+        >
           <div class="space-y-4">
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Let's Build the Future</h3>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Let's Build the Future
+            </h3>
             <p class="text-sm text-[#8f92b2] leading-relaxed">
-              Have a complex problem that needs an architectural solution? Or just want to discuss the latest in systems engineering? Drop a message.
+              Have a complex problem that needs an architectural solution? Or
+              just want to discuss the latest in systems engineering? Drop a
+              message.
             </p>
           </div>
 
@@ -38,55 +46,108 @@
           <div class="space-y-4">
             <!-- Email -->
             <div class="flex items-center gap-4">
-              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400"
+              >
                 <i class="fa-solid fa-envelope" />
               </div>
               <div>
-                <div class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">EMAIL</div>
-                <a href="mailto:riteek7.12@gmail.com" class="text-sm text-white hover:text-violet-300 transition-colors">riteek7.12@gmail.com</a>
+                <div
+                  class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+                >
+                  EMAIL
+                </div>
+                <a
+                  href="mailto:riteek7.12@gmail.com"
+                  class="text-sm text-white hover:text-violet-300 transition-colors"
+                  >riteek7.12@gmail.com</a
+                >
               </div>
             </div>
 
             <!-- Phone -->
             <div class="flex items-center gap-4">
-              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400"
+              >
                 <i class="fa-solid fa-phone" />
               </div>
               <div>
-                <div class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">PHONE</div>
-                <a href="tel:7439776780" class="text-sm text-white hover:text-violet-300 transition-colors">7439776780</a>
+                <div
+                  class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+                >
+                  PHONE
+                </div>
+                <a
+                  href="tel:7439776780"
+                  class="text-sm text-white hover:text-violet-300 transition-colors"
+                  >7439776780</a
+                >
               </div>
             </div>
 
             <!-- Location -->
             <div class="flex items-center gap-4">
-              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400"
+              >
                 <i class="fa-solid fa-location-dot" />
               </div>
               <div>
-                <div class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">LOCATION</div>
-                <div class="text-sm text-white">Remote / West Bengal, India</div>
+                <div
+                  class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+                >
+                  LOCATION
+                </div>
+                <div class="text-sm text-white">Remote / India</div>
               </div>
             </div>
           </div>
 
           <!-- Social Projections row -->
           <div class="space-y-2">
-            <div class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">SOCIAL PROJECTIONS</div>
+            <div
+              class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+            >
+              SOCIAL PROJECTIONS
+            </div>
             <div class="flex items-center gap-4 text-[#8f92b2] text-lg">
-              <a href="https://github.com/Riteek712" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="GitHub"><i class="fa-solid fa-terminal" /></a>
-              <a href="https://www.linkedin.com/in/riteek-rakesh-459299208" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="LinkedIn"><i class="fa-solid fa-cube" /></a>
-              <a href="mailto:riteek7.12@gmail.com" class="hover:text-white transition-colors" aria-label="Email"><i class="fa-solid fa-envelope" /></a>
+              <a
+                href="https://github.com/Riteek712"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+                aria-label="GitHub"><i class="fa-solid fa-terminal" /></a
+              >
+              <a
+                href="https://www.linkedin.com/in/riteek-rakesh-459299208"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+                aria-label="LinkedIn"><i class="fa-solid fa-cube" /></a
+              >
+              <a
+                href="mailto:riteek7.12@gmail.com"
+                class="hover:text-white transition-colors"
+                aria-label="Email"><i class="fa-solid fa-envelope" /></a
+              >
             </div>
           </div>
         </div>
 
         <!-- Right Form Block -->
-        <form on:submit={handleSubmit} class="lg:col-span-7 flex flex-col justify-between space-y-6 text-left">
+        <form
+          on:submit={handleSubmit}
+          class="lg:col-span-7 flex flex-col justify-between space-y-6 text-left"
+        >
           <div class="space-y-4">
             <!-- Name field -->
             <div class="space-y-2">
-              <label for="name" class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">NAME</label>
+              <label
+                for="name"
+                class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+                >NAME</label
+              >
               <input
                 type="text"
                 id="name"
@@ -99,7 +160,11 @@
 
             <!-- Email field -->
             <div class="space-y-2">
-              <label for="email" class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">EMAIL</label>
+              <label
+                for="email"
+                class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+                >EMAIL</label
+              >
               <input
                 type="email"
                 id="email"
@@ -112,7 +177,11 @@
 
             <!-- Message field -->
             <div class="space-y-2">
-              <label for="message" class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]">MESSAGE</label>
+              <label
+                for="message"
+                class="text-[9px] uppercase tracking-widest font-extrabold text-[#8f92b2]"
+                >MESSAGE</label
+              >
               <textarea
                 id="message"
                 bind:value={message}
@@ -125,7 +194,9 @@
           </div>
 
           {#if statusMessage}
-            <div class="text-xs font-bold text-violet-400 animate-pulse">{statusMessage}</div>
+            <div class="text-xs font-bold text-violet-400 animate-pulse">
+              {statusMessage}
+            </div>
           {/if}
 
           <button

@@ -1,11 +1,14 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import InteractiveHands from "./InteractiveHands.svelte";
+  import { loaderFinished } from "../../lib/stores";
 
   let ctx: any;
 
   onMount(() => {
     let isMounted = true;
+    let hasAnimated = false;
+    let unsubscribe: () => void;
 
     const init = async () => {
       const { gsap } = await import("gsap");
@@ -14,106 +17,115 @@
 
       if (!isMounted) return;
 
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      const runHeroAnimation = () => {
+        if (hasAnimated || !isMounted) return;
+        hasAnimated = true;
 
-        // Initial load entry animations
-        tl.fromTo(".canvas-wrapper",
-          { opacity: 0 },
-          { opacity: 1, duration: 1.8 }
-        )
-        .fromTo(".minimal-header-col", 
-          { opacity: 0, y: -20 },
-          { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
-          "-=1.2"
-        )
-        .fromTo(".hero-name-left", 
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 1.0 },
-          "-=0.9"
-        )
-        .fromTo(".hero-name-right", 
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 1.0 },
-          "-=1.0"
-        )
-        .fromTo(".scroll-hint-wrapper",
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          "-=0.6"
-        );
+        ctx = gsap.context(() => {
+          const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-        // Philosophy Section reveals
-        gsap.fromTo(".philosophy-card-left",
-          { opacity: 0, x: -30 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: "#philosophy",
-              start: "top 85%",
-              toggleActions: "play none none none"
+          // Initial load entry animations
+          tl.fromTo(".canvas-wrapper",
+            { opacity: 0 },
+            { opacity: 1, duration: 1.8 }
+          )
+          .fromTo(".minimal-header-col", 
+            { opacity: 0, y: -20 },
+            { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
+            "-=1.2"
+          )
+          .fromTo(".hero-name-left", 
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 1.0 },
+            "-=0.9"
+          )
+          .fromTo(".hero-name-right", 
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 1.0 },
+            "-=1.0"
+          )
+          .fromTo(".scroll-hint-wrapper",
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.6 },
+            "-=0.6"
+          );
+
+          // Philosophy Section reveals
+          gsap.fromTo(".philosophy-card-left",
+            { opacity: 0, x: -30 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: "#philosophy",
+                start: "top 85%",
+                toggleActions: "play none none none"
+              }
             }
-          }
-        );
+          );
 
-        gsap.fromTo(".philosophy-card-right",
-          { opacity: 0, x: 30 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: "#philosophy",
-              start: "top 85%",
-              toggleActions: "play none none none"
+          gsap.fromTo(".philosophy-card-right",
+            { opacity: 0, x: 30 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: "#philosophy",
+                start: "top 85%",
+                toggleActions: "play none none none"
+              }
             }
-          }
-        );
+          );
 
-        gsap.fromTo(".philosophy-circle",
-          { opacity: 0, scale: 0.6 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.5,
-            ease: "back.out(1.5)",
-            scrollTrigger: {
-              trigger: "#philosophy",
-              start: "top 85%",
-              toggleActions: "play none none none"
+          gsap.fromTo(".philosophy-circle",
+            { opacity: 0, scale: 0.6 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.5,
+              ease: "back.out(1.5)",
+              scrollTrigger: {
+                trigger: "#philosophy",
+                start: "top 85%",
+                toggleActions: "play none none none"
+              }
             }
-          }
-        );
+          );
 
-        gsap.fromTo(".philosophy-showcase",
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".philosophy-showcase",
-              start: "top 90%",
-              toggleActions: "play none none none"
+          gsap.fromTo(".philosophy-showcase",
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: ".philosophy-showcase",
+                start: "top 90%",
+                toggleActions: "play none none none"
+              }
             }
-          }
-        );
+          );
+        });
+      };
+
+      // Subscribe reactively to loaderFinished store
+      unsubscribe = loaderFinished.subscribe(finished => {
+        if (finished && isMounted) {
+          runHeroAnimation();
+        }
       });
-
-      if (!isMounted && ctx) {
-        ctx.revert();
-      }
     };
 
     init();
 
     return () => {
       isMounted = false;
+      if (unsubscribe) unsubscribe();
       if (ctx) ctx.revert();
     };
   });
