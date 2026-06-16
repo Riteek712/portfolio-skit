@@ -50,17 +50,6 @@
 
     <!-- Actions -->
     <div class="flex items-center gap-4">
-      <!-- Terminal Icon Button -->
-      <a
-        href="https://github.com/Riteek712"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden sm:flex items-center justify-center w-10 h-10 rounded-lg border border-violet-500/10 hover:border-violet-500/30 text-violet-400 hover:text-white bg-slate-900/50 hover:bg-slate-900/80 transition-all duration-200"
-        aria-label="GitHub profile"
-      >
-        <i class="fa-solid fa-terminal text-sm" />
-      </a>
-
       <!-- Resume Button -->
       <button
         type="button"
@@ -102,23 +91,14 @@
         </a>
       {/each}
 
-      <div class="flex items-center justify-between pt-2 border-t border-violet-500/5">
-        <a
-          href="https://github.com/Riteek712"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center justify-center w-10 h-10 rounded-lg border border-violet-500/10 text-violet-400 hover:text-white bg-slate-900/50"
-        >
-          <i class="fa-solid fa-terminal" />
-        </a>
-
+      <div class="flex items-center pt-2 border-t border-violet-500/5">
         <button
           type="button"
           on:click={() => {
             openResume();
             isMenuOpen = false;
           }}
-          class="inline-flex items-center rounded-lg bg-violet-500 px-5 py-2 text-xs font-semibold tracking-wider text-white"
+          class="inline-flex items-center rounded-lg bg-violet-500 px-5 py-2 text-xs font-semibold tracking-wider text-white w-full justify-center"
         >
           RESUME
         </button>
