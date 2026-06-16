@@ -1,197 +1,289 @@
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
-  import { derived, writable } from 'svelte/store';
-  import ProfileImage from './ProfileImage.svelte';
-  import { Github } from 'lucide-svelte';
-  import { fetchGithubStats, type GithubStats } from '$lib/services/github';
-  import GitHubCalendar from 'react-github-calendar';
-  import AnimatedTooltip from '../shared/AnimatedTooltip.svelte';
+  import { onMount } from "svelte";
+  import InteractiveHands from "./InteractiveHands.svelte";
 
-  // Enhanced typewriter with cursor effect
-  function typeWriter(text: string, speed = 100) {
-      const idx = writable(0);
-      const chars = text.split("");
-      
-      const interval = setInterval(() => {
-          idx.update((n) => (n < chars.length ? n + 1 : n));
-      }, speed);
-      
-      onDestroy(() => clearInterval(interval));
-      return idx;
-  }
+  let ctx: any;
 
-  const nameIdx = typeWriter("Hi! I'm Riteek Rakesh, Product Engineer & Software Developer", 100);
-  const typingText = derived(nameIdx, ($nameIdx) =>
-      "Hi! I'm Riteek Rakesh, Product Engineer & Software Developer".slice(0, $nameIdx)
-  );
+  onMount(() => {
+    let isMounted = true;
 
-  // GitHub stats store
-  const githubStats = writable<GithubStats | null>(null);
-  const loading = writable(true);
-  const error = writable<string | null>(null);
+    const init = async () => {
+      const { gsap } = await import("gsap");
+      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+      gsap.registerPlugin(ScrollTrigger);
 
-  // Thought of the Day
-  const thoughtOfTheDay = writable("“Beaware of legacy code - it's just someone else's quick fix that outlived deadline.” - Alan Kay");
+      if (!isMounted) return;
 
-  const currentBook = {
-      title: "The Well of Ascension",
-      author: "Brandon Sanderson",
-      progress: "42%"
-  };
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-  // Animate numbers
-  function animateValue(element: HTMLElement, start: number, end: number, duration: number) {
-      let startTimestamp: number | null = null;
-      const step = (timestamp: number) => {
-          if (!startTimestamp) startTimestamp = timestamp;
-          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-          element.textContent = Math.floor(progress * (end - start) + start).toString();
-          if (progress < 1) {
-              window.requestAnimationFrame(step);
+        // Initial load entry animations
+        tl.fromTo(".canvas-wrapper",
+          { opacity: 0 },
+          { opacity: 1, duration: 1.8 }
+        )
+        .fromTo(".minimal-header-col", 
+          { opacity: 0, y: -20 },
+          { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
+          "-=1.2"
+        )
+        .fromTo(".hero-name-left", 
+          { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 1.0 },
+          "-=0.9"
+        )
+        .fromTo(".hero-name-right", 
+          { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 1.0 },
+          "-=1.0"
+        )
+        .fromTo(".scroll-hint-wrapper",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.6 },
+          "-=0.6"
+        );
+
+        // Philosophy Section reveals
+        gsap.fromTo(".philosophy-card-left",
+          { opacity: 0, x: -30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#philosophy",
+              start: "top 85%",
+              toggleActions: "play none none none"
+            }
           }
-      };
-      window.requestAnimationFrame(step);
-  }
+        );
 
-  onMount(async () => {
-      try {
-          loading.set(true);
-          error.set(null);
-          const stats = await fetchGithubStats();
-          githubStats.set(stats);
-      } catch (e) {
-          error.set('Failed to load GitHub stats');
-      } finally {
-          loading.set(false);
+        gsap.fromTo(".philosophy-card-right",
+          { opacity: 0, x: 30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#philosophy",
+              start: "top 85%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+
+        gsap.fromTo(".philosophy-circle",
+          { opacity: 0, scale: 0.6 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease: "back.out(1.5)",
+            scrollTrigger: {
+              trigger: "#philosophy",
+              start: "top 85%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+
+        gsap.fromTo(".philosophy-showcase",
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".philosophy-showcase",
+              start: "top 90%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+      });
+
+      if (!isMounted && ctx) {
+        ctx.revert();
       }
+    };
+
+    init();
+
+    return () => {
+      isMounted = false;
+      if (ctx) ctx.revert();
+    };
   });
 </script>
 
-<section
-  id="introPage"
-  class="fade-section min-h-screen flex flex-col  items-center justify-center gap-8 px-4 sm:px-6 lg:px-8 py-12"
->
-  <!-- Left section -->
-   <div class="flex flex-col lg:flex-row items-center justify-center">
-    <div class="w-full lg:w-1/2 space-y-8 order-2 lg:order-1">
-      <!-- Typing text -->
-      <div class="space-y-6 animate-fadeIn">
-          <h1 class="heading text-violet-200 font-semibold text-justify text-3xl sm:text-4xl relative">
-              <span class="inline-block bg-violet-400 text-white py-1 px-2 rounded-md">{$typingText} <span class="cursor animate-blink">|</span></span>
-              
-          </h1>
+<div class="relative w-full bg-black">
+  <!-- Fullscreen Hero Section -->
+  <section
+    id="introPage"
+    class="relative h-screen w-full bg-black overflow-hidden flex flex-col justify-between"
+  >
+    <!-- Dynamic Interactive Hands Canvas Background -->
+    <div class="canvas-wrapper absolute inset-0 w-full h-full z-0 opacity-0">
+      <InteractiveHands />
+    </div>
 
-          <!-- Description -->
-          <p class="text-[#bcbaf7] text-base sm:text-lg md:text-xl text-justify leading-relaxed animate-slideUp">
-            I help build production-ready products from API to UI—focusing on
-            <span class="text-[#ffffff] font-semibold"> scalable backend systems</span>,
-            <span class="text-[#ffffff] font-semibold"> AI-powered workflows</span>, and
-            <span class="text-[#ffffff] font-semibold"> intuitive user experiences</span> using Go, Python, TypeScript, and modern web frameworks.
-          </p>
-
-          <p class="noto-sans-jp text-red-500 text-4xl sm:text-5xl text-center"><span><AnimatedTooltip tooltipText="Good to see you here!" >お会いできてうれしいです！</AnimatedTooltip></span></p>
-          
-
-          <!-- Thought of the Day -->
-          
+    <!-- Minimal Overlay Header (Clickable columns) -->
+    <div class="absolute top-0 left-0 right-0 px-8 md:px-16 pt-10 flex justify-between items-start z-20 w-full select-none">
+      <!-- Left Column: Contact & Copyright -->
+      <div class="minimal-header-col opacity-0 flex flex-col space-y-1 text-left">
+        <a
+          href="mailto:riteek7.12@gmail.com"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          riteek7.12@gmail.com
+        </a>
+        <span class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#444558] uppercase">
+          © 2026
+        </span>
       </div>
-  </div>
 
-  <!-- Right section (Profile Image) -->
-  <div class="w-full lg:w-1/2 order-1 lg:order-2 animate-fadeIn [animation-delay:300ms]">
-      <ProfileImage />
-      
-  </div>
-   </div>
-  
-<div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-4 pt-4 animate-slideUp [animation-delay:200ms]">
-    
-    <div class="bg-white/5 backdrop-blur-lg rounded-xl p-4 hover:bg-white/10 transition-all">
-        <h3 class="text-white font-medium">Currently Reading</h3>
-        <p class="text-xl font-semibold text-white mt-2">{currentBook.title}</p>
-        <p class="text-sm text-violet-200 mt-1">by {currentBook.author}</p>
-        <div class="mt-2 w-full bg-white/10 rounded-full h-2">
-            <div class="bg-violet-400 h-2 rounded-full" style="width: {currentBook.progress}"></div>
-        </div>
+      <!-- Middle Column: Socials -->
+      <div class="minimal-header-col opacity-0 flex flex-col space-y-1 text-left md:text-center">
+        <a
+          href="https://github.com/Riteek712"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          GITHUB
+        </a>
+        <a
+          href="https://www.linkedin.com/in/riteek-rakesh-459299208"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          LINKEDIN
+        </a>
+        <a
+          href="https://x.com/RiteekRakesh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          TWITTER
+        </a>
+      </div>
+
+      <!-- Right Column: Navigation Tabs -->
+      <div class="minimal-header-col opacity-0 flex flex-col space-y-1 text-right">
+        <a
+          href="/work"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          WORK
+        </a>
+        <a
+          href="/tech"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          TECH
+        </a>
+        <a
+          href="/experience"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          EXPERIENCE
+        </a>
+        <a
+          href="/contact"
+          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
+        >
+          CONTACT
+        </a>
+      </div>
     </div>
-    
-    <div class="bg-white/5 backdrop-blur-lg rounded-xl p-4 hover:bg-white/10 transition-all">
-        <h3 class="text-white font-medium">Food for thought..</h3>
-        <p class="text-lg text-white mt-2">{$thoughtOfTheDay}</p>
+
+    <!-- Huge Typography Aligned at the Bottom -->
+    <div class="absolute bottom-12 left-0 right-0 px-8 md:px-16 flex flex-col md:flex-row justify-between items-start md:items-baseline pointer-events-none z-10 select-none w-full">
+      <h1 class="hero-name-left opacity-0 text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[8.5vw] font-extrabold tracking-tight text-white font-sans leading-none">
+        Riteek
+      </h1>
+      <h1
+        class="hero-name-right opacity-0 text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[8.5vw] font-medium tracking-tight text-white leading-none md:text-right mt-2 md:mt-0"
+        style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;"
+      >
+        Rakesh<span class="text-[#ff2a2a] font-sans font-bold">.</span>
+      </h1>
     </div>
+
+    <!-- Subtle Scroll Down Indicator -->
+    <div class="scroll-hint-wrapper opacity-0 absolute bottom-4 left-0 right-0 w-full flex justify-center z-10 select-none">
+      <div class="flex flex-col items-center gap-1">
+        <span class="text-[7px] uppercase tracking-[0.25em] font-bold text-[#444558]">Scroll Down</span>
+        <div class="w-[1px] h-4 bg-gradient-to-b from-[#444558] to-transparent"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
-  
+<!-- Core Philosophy Columns -->
+<section id="philosophy" class="py-24 px-6 max-w-7xl mx-auto w-full border-t border-violet-500/5">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+    <!-- Card 1: Performance (Grid Span: 7) -->
+    <div class="philosophy-card-left opacity-0 md:col-span-7 flex flex-col md:flex-row justify-between items-start md:items-center rounded-2xl border border-violet-500/10 bg-[#0c0d21]/30 p-8 gap-6 group hover:border-violet-500/25 transition-all duration-300">
+      <div class="space-y-3 max-w-xl text-left">
+        <span class="text-[9px] uppercase tracking-widest font-bold text-pink-400">
+          CORE PHILOSOPHY : PERFORMANCE
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white">Voice AI Pipelines & Search</h3>
+        <p class="text-sm text-[#8f92b2] leading-relaxed">
+          I specialize in building real-time telephony pipelines, full-text search index rankings using PostgreSQL TSVECTOR/TSQUERY, and low-latency embeddings processing.
+        </p>
+      </div>
+      <div class="flex items-center justify-center w-16 h-16 rounded-xl bg-violet-500/10 text-violet-400 group-hover:scale-110 transition-transform duration-300">
+        <i class="fa-solid fa-microchip text-2xl" />
+      </div>
+    </div>
+
+    <!-- Card 2: Intelligence (Grid Span: 4) -->
+    <div class="philosophy-card-right opacity-0 md:col-span-4 flex flex-col justify-between rounded-2xl border border-violet-500/10 bg-[#0c0d21]/30 p-8 gap-6 hover:border-violet-500/25 transition-all duration-300 text-left">
+      <div class="space-y-3">
+        <span class="text-[9px] uppercase tracking-widest font-bold text-pink-400">
+          FOCUS : INTELLIGENCE
+        </span>
+        <h3 class="text-xl font-bold text-white">Agent Tool-Calling</h3>
+        <p class="text-sm text-[#8f92b2] leading-relaxed">
+          Contributed to tool-calling framework schemas enabling LLM agents to dynamically fetch databases and knowledge bases.
+        </p>
+      </div>
+    </div>
+
+    <!-- Circle Button (Grid Span: 1) -->
+    <div class="philosophy-circle opacity-0 hidden md:flex md:col-span-1 items-center justify-center">
+      <a
+        href="/work"
+        class="flex items-center justify-center w-12 h-12 rounded-full border border-violet-500/30 text-violet-400 hover:text-white hover:bg-violet-500/10 hover:border-violet-400 transition-all duration-300"
+        aria-label="Explore Projects"
+      >
+        <i class="fa-solid fa-arrow-right text-sm" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Showcase Box Card (SupportIQ) -->
+  <div class="philosophy-showcase opacity-0 mt-8 relative rounded-2xl border border-violet-500/10 bg-[#0c0d21]/30 overflow-hidden group hover:border-violet-500/25 transition-all duration-300">
+    <div class="absolute inset-0 z-0 opacity-40 mix-blend-color-dodge group-hover:opacity-60 transition-opacity duration-300">
+      <img
+        src="/assets/generated/devops_ecosystem.png"
+        alt="DevOps Grid"
+        class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-500"
+      />
+    </div>
+    <div class="relative z-10 p-8 sm:p-12 md:p-24 flex flex-col justify-end min-h-[320px] bg-gradient-to-t from-black/80 via-black/40 to-transparent text-left">
+      <div class="space-y-2">
+        <h4 class="text-2xl sm:text-3xl font-extrabold text-white">SupportIQ</h4>
+        <p class="text-xs uppercase tracking-widest font-bold text-pink-400">AI CUSTOMER SUPPORT COPILOT</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<style>
-  .heading {
-      font-size: clamp(1.5rem, 5vw, 3rem);
-      line-height: 1.2;
-      word-break: break-word;
-      text-align: left;
-      max-width: 100%;
-  }
-
-  .cursor {
-      display: inline-block;
-      margin-left: 2px;
-      opacity: 1;
-  }
-
-  .loading-spinner {
-      width: 30px;
-      height: 30px;
-      border: 3px solid #ffffff20;
-      border-top: 3px solid #ffffff;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto;
-  }
-
-  /* Animations */
-  @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-  }
-
-  @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-  }
-
-  @keyframes slideUp {
-      from {
-          opacity: 0;
-          transform: translateY(20px);
-      }
-      to {
-          opacity: 1;
-          transform: translateY(0);
-      }
-  }
-
-  @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-  }
-
-  :global(.animate-fadeIn) {
-      animation: fadeIn 1s ease-out forwards;
-  }
-
-  :global(.animate-slideUp) {
-      animation: slideUp 1s ease-out forwards;
-  }
-
-  :global(.animate-blink) {
-      animation: blink 1s step-end infinite;
-  }
-
-  /* Responsive adjustments */
-  @media (max-width: 768px) {
-      .heading {
-          font-size: clamp(1.5rem, 4vw, 2.5rem);
-      }
-  }
-</style>
