@@ -2,6 +2,8 @@
   import "../app.css";
   import Footer from "../components/Footer.svelte";
   import Header from "../components/Header.svelte";
+  import Loader from "../components/Loader.svelte";
+  import { loaderFinished } from "../lib/stores";
   import { writable } from "svelte/store";
   import { fade } from "svelte/transition";
   import { tick } from "svelte";
@@ -57,7 +59,12 @@
   <meta name="twitter:image" content="https://www.riteekrakesh.tech/assets/profile-pic%20(4).png" />
 </svelte:head>
 
-<div class="relative dotted-bg min-h-screen w-full flex flex-col selection:bg-violet-500/30 selection:text-white">
+<Loader />
+
+<div 
+  class="relative dotted-bg min-h-screen w-full flex flex-col selection:bg-violet-500/30 selection:text-white"
+  style={!$loaderFinished ? "height: 100vh; overflow: hidden;" : ""}
+>
   <!-- Scroll To Top Button -->
   {#if y > 300}
     <div class="fixed bottom-8 right-8 z-50 animate-fade-in">

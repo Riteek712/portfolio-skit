@@ -14,7 +14,7 @@
 
   function openResume() {
     window.open(
-      "/assets/profile-pic (4).png", // Can link to resume PDF or details
+      "https://drive.google.com/file/d/1ZVscSRvqGd_sCitd81JxykxpbwLeIVLS/view?usp=sharing",
       "_blank"
     );
   }
