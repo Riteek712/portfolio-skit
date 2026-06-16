@@ -1,9 +1,5 @@
 <script lang="ts">
-  import StarsBackground from "../components/StarsBackground.svelte";
-  import Main from "../components/Main.svelte";
+  import Hero from "../components/Hero/Hero.svelte";
 </script>
 
-<StarsBackground starColor="#ffffff">
-  <Main />
-</StarsBackground>
-
+<Hero />
