@@ -6,9 +6,15 @@
   const tabs = [
     { name: 'WORK', link: '/work' },
     { name: 'TECH', link: '/tech' },
-    { name: 'EXPERIENCE', link: '/experience' },
     { name: 'CONTACT', link: '/contact' }
   ];
+
+  function isTabActive(pathname: string, link: string): boolean {
+    if (link === '/work') {
+      return pathname === '/work' || pathname.startsWith('/work/');
+    }
+    return pathname === link;
+  }
 
   let isMenuOpen = false;
 
@@ -34,14 +40,16 @@
     <!-- Desktop Navigation Links -->
     <div class="hidden md:flex items-center gap-8">
       {#each tabs as tab}
+        {@const active = isTabActive($page.url.pathname, tab.link)}
         <a
           href={tab.link}
+          aria-current={active ? "page" : undefined}
           class={`text-xs tracking-widest font-semibold transition-colors duration-200 hover:text-white relative py-1 ${
-            $page.url.pathname === tab.link ? "text-white text-glow" : "text-[#8f92b2]"
+            active ? "text-white text-glow" : "text-[#8f92b2]"
           }`}
         >
           {tab.name}
-          {#if $page.url.pathname === tab.link}
+          {#if active}
             <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-violet-400 to-pink-400 rounded-full"></span>
           {/if}
         </a>
@@ -80,10 +88,12 @@
   {#if isMenuOpen}
     <div class="md:hidden mt-4 pt-4 border-t border-violet-500/10 bg-[#070814]/95 backdrop-blur-lg rounded-xl p-4 flex flex-col gap-4 animate-slide-up">
       {#each tabs as tab}
+        {@const active = isTabActive($page.url.pathname, tab.link)}
         <a
           href={tab.link}
+          aria-current={active ? "page" : undefined}
           class={`text-sm tracking-widest font-semibold py-2 ${
-            $page.url.pathname === tab.link ? "text-white" : "text-[#8f92b2]"
+            active ? "text-white" : "text-[#8f92b2]"
           }`}
           on:click={() => (isMenuOpen = false)}
         >
