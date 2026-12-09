@@ -200,12 +200,6 @@
           TECH
         </a>
         <a
-          href="/experience"
-          class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
-        >
-          EXPERIENCE
-        </a>
-        <a
           href="/contact"
           class="text-[9px] md:text-[10px] font-bold tracking-widest text-[#8f92b2] hover:text-white transition-colors duration-200 uppercase"
         >

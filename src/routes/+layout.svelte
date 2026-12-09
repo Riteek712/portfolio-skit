@@ -91,9 +91,7 @@
     </div>
   {/key}
   
-  {#if data.url !== '/work'}
-    <Footer/>
-  {/if}
+  <Footer/>
 </div>
 
 <svelte:window bind:scrollY={y} bind:innerHeight bind:innerWidth/>
