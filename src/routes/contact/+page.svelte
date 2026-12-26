@@ -3,20 +3,48 @@
   let email = "";
   let message = "";
   let statusMessage = "";
+  let isError = false;
+  let isSubmitting = false;
 
-  function handleSubmit(event: SubmitEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
-    if (!name || !email || !message) {
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      isError = true;
       statusMessage = "Please fill in all fields.";
       return;
     }
-    statusMessage = "Message Transmitted Successfully!";
-    name = "";
-    email = "";
-    message = "";
-    setTimeout(() => {
-      statusMessage = "";
-    }, 4000);
+
+    isSubmitting = true;
+    isError = false;
+    statusMessage = "";
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        isError = true;
+        statusMessage = data.error || "Failed to send message.";
+        return;
+      }
+
+      statusMessage = "Message Transmitted Successfully!";
+      name = "";
+      email = "";
+      message = "";
+      setTimeout(() => {
+        statusMessage = "";
+      }, 4000);
+    } catch {
+      isError = true;
+      statusMessage = "Network error. Please try again.";
+    } finally {
+      isSubmitting = false;
+    }
   }
 </script>
 
@@ -194,16 +222,19 @@
           </div>
 
           {#if statusMessage}
-            <div class="text-xs font-bold text-violet-400 animate-pulse">
+            <div
+              class="text-xs font-bold {isError ? 'text-rose-400' : 'text-violet-400'}"
+            >
               {statusMessage}
             </div>
           {/if}
 
           <button
             type="submit"
-            class="w-full py-4 rounded-xl bg-violet-400 hover:bg-violet-300 text-xs font-bold tracking-widest text-[#070814] hover:shadow-lg active:scale-[0.98] transition-all duration-200 uppercase"
+            disabled={isSubmitting}
+            class="w-full py-4 rounded-xl bg-violet-400 hover:bg-violet-300 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold tracking-widest text-[#070814] hover:shadow-lg active:scale-[0.98] transition-all duration-200 uppercase"
           >
-            TRANSMIT MESSAGE
+            {isSubmitting ? "TRANSMITTING..." : "TRANSMIT MESSAGE"}
           </button>
         </form>
       </div>
