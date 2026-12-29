@@ -1,5 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { SITE_URL } from "$lib/seo";
+
+  const pageTitle = "Tech Stack & AI Engineering Arsenal | Riteek Rakesh";
+  const pageDescription =
+    "Technologies, frameworks, and AI systems used by Riteek Rakesh: Python, Go, TypeScript, FastAPI, PostgreSQL, Redis, Docker, AWS, Voice AI pipelines, and AI agents.";
 
   const backendTech = [
     { name: "Python", status: "LANG / RUNTIME", icon: "fa-brands fa-python" },
@@ -82,6 +87,18 @@
   });
 </script>
 
+<svelte:head>
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={`${SITE_URL}/tech`} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta name="twitter:url" content={`${SITE_URL}/tech`} />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDescription} />
+</svelte:head>
+
 <div class="pt-24 pb-12 max-w-7xl mx-auto w-full px-6 md:px-12">
   <!-- The Tech Arsenal Section -->
   <section id="tech" class="w-full">
@@ -92,9 +109,9 @@
           ENGINEERING ECOSYSTEM
         </span>
       </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
         The Tech <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-400">Arsenal</span>
-      </h2>
+      </h1>
       <p class="text-sm sm:text-base text-[#8f92b2] leading-relaxed">
         A curated selection of languages, frameworks, and tools utilized to architect scalable systems and immersive digital experiences.
       </p>
