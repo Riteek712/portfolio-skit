@@ -209,17 +209,17 @@
     </div>
 
     <!-- Huge Typography Aligned at the Bottom -->
-    <div class="absolute bottom-12 left-0 right-0 px-8 md:px-16 flex flex-col md:flex-row justify-between items-start md:items-baseline pointer-events-none z-10 select-none w-full">
-      <h1 class="hero-name-left opacity-0 text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[8.5vw] font-extrabold tracking-tight text-white font-sans leading-none">
+    <h1 class="absolute bottom-12 left-0 right-0 px-8 md:px-16 flex flex-col md:flex-row justify-between items-start md:items-baseline pointer-events-none z-10 select-none w-full">
+      <span class="hero-name-left opacity-0 text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[8.5vw] font-extrabold tracking-tight text-white font-sans leading-none">
         Riteek
-      </h1>
-      <h1
+      </span>
+      <span
         class="hero-name-right opacity-0 text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[8.5vw] font-medium tracking-tight text-white leading-none md:text-right mt-2 md:mt-0"
         style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;"
       >
         Rakesh<span class="text-[#ff2a2a] font-sans font-bold">.</span>
-      </h1>
-    </div>
+      </span>
+    </h1>
 
     <!-- Subtle Scroll Down Indicator -->
     <div class="scroll-hint-wrapper opacity-0 absolute bottom-4 left-0 right-0 w-full flex justify-center z-10 select-none">
@@ -240,7 +240,7 @@
         <span class="text-[9px] uppercase tracking-widest font-bold text-pink-400">
           CORE PHILOSOPHY : PERFORMANCE
         </span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white">Voice AI Pipelines & Search</h3>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Voice AI Pipelines & Search</h2>
         <p class="text-sm text-[#8f92b2] leading-relaxed">
           I specialize in building real-time telephony pipelines, full-text search index rankings using PostgreSQL TSVECTOR/TSQUERY, and low-latency embeddings processing.
         </p>
@@ -256,7 +256,7 @@
         <span class="text-[9px] uppercase tracking-widest font-bold text-pink-400">
           FOCUS : INTELLIGENCE
         </span>
-        <h3 class="text-xl font-bold text-white">Agent Tool-Calling</h3>
+        <h2 class="text-xl font-bold text-white">Agent Tool-Calling</h2>
         <p class="text-sm text-[#8f92b2] leading-relaxed">
           Contributed to tool-calling framework schemas enabling LLM agents to dynamically fetch databases and knowledge bases.
         </p>
@@ -280,13 +280,15 @@
     <div class="absolute inset-0 z-0 opacity-40 mix-blend-color-dodge group-hover:opacity-60 transition-opacity duration-300">
       <img
         src="/assets/generated/devops_ecosystem.png"
-        alt="DevOps Grid"
+        alt="SupportIQ AI customer support copilot architecture preview"
+        loading="lazy"
+        decoding="async"
         class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-500"
       />
     </div>
     <div class="relative z-10 p-8 sm:p-12 md:p-24 flex flex-col justify-end min-h-[320px] bg-gradient-to-t from-black/80 via-black/40 to-transparent text-left">
       <div class="space-y-2">
-        <h4 class="text-2xl sm:text-3xl font-extrabold text-white">SupportIQ</h4>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">SupportIQ</h3>
         <p class="text-xs uppercase tracking-widest font-bold text-pink-400">AI CUSTOMER SUPPORT COPILOT</p>
       </div>
     </div>

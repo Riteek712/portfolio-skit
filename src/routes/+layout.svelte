@@ -4,9 +4,10 @@
   import Header from "../components/Header.svelte";
   import Loader from "../components/Loader.svelte";
   import { loaderFinished } from "../lib/stores";
-  import { writable } from "svelte/store";
   import { fade } from "svelte/transition";
   import { tick } from "svelte";
+  import { page } from "$app/stores";
+  import { SITE_URL, DEFAULT_OG_IMAGE } from "$lib/seo";
   
   export let data: { url: string };
 
@@ -27,36 +28,20 @@
     }
   }
 
-  // Define metadata store
-  const metadata = writable({
-    title: "Riteek Rakesh | Product Engineer & Software Architect",
-    description: "Product Engineer and Software Architect specializing in scalable backend infrastructures, custom AI workflows, and high-performance user experiences. Proficient in Go, Node.js, Python, and AWS.",
-    image: "https://www.riteekrakesh.tech/assets/profile-pic%20(4).png",
-    url: "https://riteekrakesh.tech/"
-  });
+  $: canonicalUrl = `${SITE_URL}${$page.url.pathname === "/" ? "/" : $page.url.pathname}`;
 </script>
 
 <svelte:head>
-  <!-- Basic Meta Tags -->
-  <title>Riteek Rakesh | Product Engineer & Software Architect</title>
-  <meta name="title" content="Riteek Rakesh | Product Engineer & Software Architect" />
-  <meta name="description" content="Product Engineer and Software Architect specializing in scalable backend infrastructures, custom AI workflows, and high-performance user experiences. Proficient in Go, Node.js, Python, and AWS." />
-
-  <!-- Open Graph / LinkedIn -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://riteekrakesh.tech/" />
-  <meta property="og:title" content="Riteek Rakesh | Product Engineer & Software Architect" />
-  <meta property="og:description" content="Product Engineer and Software Architect specializing in scalable backend infrastructures, custom AI workflows, and high-performance user experiences." />
-  <meta property="og:image" content="https://www.riteekrakesh.tech/assets/profile-pic%20(4).png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-  <!-- Twitter Card / Social Media -->
+  <link rel="canonical" href={canonicalUrl} />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Riteek Rakesh" />
+  <meta property="og:site_name" content="Riteek Rakesh" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+  <meta property="og:image:alt" content="Riteek Rakesh - AI & GTM Engineer" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://riteekrakesh.tech/" />
-  <meta name="twitter:title" content="Riteek Rakesh | Product Engineer & Software Architect" />
-  <meta name="twitter:description" content="Product Engineer and Software Architect specializing in scalable backend infrastructures, custom AI workflows, and high-performance user experiences." />
-  <meta name="twitter:image" content="https://www.riteekrakesh.tech/assets/profile-pic%20(4).png" />
+  <meta name="twitter:creator" content="@RiteekRakesh" />
+  <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
 </svelte:head>
 
 <Loader />

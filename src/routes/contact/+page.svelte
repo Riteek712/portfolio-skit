@@ -1,4 +1,10 @@
 <script lang="ts">
+  import { SITE_URL } from "$lib/seo";
+
+  const pageTitle = "Contact Riteek Rakesh | AI & GTM Engineer";
+  const pageDescription =
+    "Get in touch with Riteek Rakesh for AI engineering, Voice AI systems, AI agents, and B2B GTM automation opportunities.";
+
   let name = "";
   let email = "";
   let message = "";
@@ -48,6 +54,18 @@
   }
 </script>
 
+<svelte:head>
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={`${SITE_URL}/contact`} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta name="twitter:url" content={`${SITE_URL}/contact`} />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDescription} />
+</svelte:head>
+
 <div class="pt-24 pb-12 max-w-7xl mx-auto w-full px-6 md:px-12">
   <section id="contact" class="py-12 w-full">
     <!-- Contact card -->
@@ -60,9 +78,9 @@
           class="lg:col-span-5 flex flex-col justify-between text-left space-y-8"
         >
           <div class="space-y-4">
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
               Let's Build the Future
-            </h3>
+            </h1>
             <p class="text-sm text-[#8f92b2] leading-relaxed">
               Have a complex problem that needs an architectural solution? Or
               just want to discuss the latest in systems engineering? Drop a

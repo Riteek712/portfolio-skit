@@ -1,10 +1,13 @@
 <script lang="ts">
   import type { PageData } from "./$types";
   import type { CaseStudy } from "$lib/data/work";
+  import { SITE_URL, DEFAULT_OG_IMAGE, serializeJsonLd, getCaseStudySchema } from "$lib/seo";
 
   export let data: PageData;
 
   $: ({ study, prevStudy, nextStudy } = data);
+  $: pageUrl = `${SITE_URL}/work/${study.slug}`;
+  $: ogImage = study.image ? `${SITE_URL}${study.image}` : DEFAULT_OG_IMAGE;
 
   function getStatusClasses(status: CaseStudy["status"]): string {
     switch (status) {
@@ -21,6 +24,16 @@
 <svelte:head>
   <title>{study.title} | Riteek Rakesh</title>
   <meta name="description" content={study.summary} />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:title" content={`${study.title} | Riteek Rakesh`} />
+  <meta property="og:description" content={study.summary} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:url" content={pageUrl} />
+  <meta name="twitter:title" content={`${study.title} | Riteek Rakesh`} />
+  <meta name="twitter:description" content={study.summary} />
+  <meta name="twitter:image" content={ogImage} />
+  {@html serializeJsonLd(getCaseStudySchema(study))}
 </svelte:head>
 
 <article class="pt-28 pb-20 max-w-5xl mx-auto w-full px-6 md:px-12 space-y-12">

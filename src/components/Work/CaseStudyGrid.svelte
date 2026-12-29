@@ -77,6 +77,7 @@
           <img
             src={study.image}
             alt={`${study.shortTitle} preview`}
+            decoding="async"
             class={`w-full border-b border-violet-500/10 bg-[#05060f] ${
               study.imageAspect === "banner"
                 ? "aspect-[16/6] object-contain"
