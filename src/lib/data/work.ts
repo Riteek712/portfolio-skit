@@ -33,6 +33,7 @@ export interface CaseStudy {
   wouldDoDifferently: string[];
   myContribution: string;
   footnote?: string;
+  hidden?: boolean;
   links?: {
     github?: string;
     docs?: string;
@@ -333,7 +334,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'timechain-platform',
-    number: '05',
+    hidden: true,
     title: 'FinTech Infrastructure: High-Throughput APIs & STAS-20',
     shortTitle: 'FinTech APIs & STAS-20',
     kind: 'Case Study',
@@ -384,7 +385,90 @@ export const caseStudies: CaseStudy[] = [
       'Led and contributed to Go/TypeScript REST APIs, query optimisation, CRM/payment integrations, STAS-20 wrapper architecture, and AWS CI/CD workflows.'
   },
   {
+    slug: 'meta-ads-campaign-generator',
+    number: '05',
+    title: 'AI-Powered Meta Ads Campaign Generator',
+    shortTitle: 'Meta Ads Campaign Generator',
+    kind: 'Case Study',
+    status: 'Prototype',
+    companyOrContext: 'Proof of Concept (PoC)',
+    domain: 'AI Marketing Automation · Meta Ads · Campaign Generation',
+    timeframe: 'PROOF OF CONCEPT',
+    role: 'Full Stack Developer',
+    summary:
+      'An AI-powered campaign generation platform that transforms a business website and its Meta advertising data into ready-to-review Facebook and Instagram campaigns.',
+    tags: [
+      'TYPESCRIPT',
+      'SVELTEKIT',
+      'NODE.JS',
+      'VERCEL AI SDK',
+      'ZOD',
+      'OPENAI',
+      'OPENROUTER',
+      'GEMINI',
+      'SPIDER CLOUD',
+      'META MARKETING API'
+    ],
+    image: '/assets/case-studies/meta-ads-campaign-generator.jpg',
+    imageAspect: 'banner',
+    metrics: [
+      { label: 'Project Status', value: 'PoC' },
+      { label: 'Workflow Stages', value: '5 Steps' },
+      { label: 'Campaign Default', value: 'Paused' }
+    ],
+    problem: [
+      'Launching Meta ad campaigns involves several manual steps: researching a business, understanding its audience, analyzing existing ad performance, writing ad copy, creating visuals, and configuring campaigns.',
+      'For agencies and businesses managing multiple advertising campaigns, this process can become repetitive and time-consuming.'
+    ],
+    decisionsIntro:
+      'Instead of manually handling each stage, businesses can use AI to streamline campaign research, strategy, copywriting, creative generation, and campaign setup.',
+    decisions: [
+      {
+        title: 'Business Discovery',
+        description:
+          'Provide a business website URL and connect a Meta advertising account. The system extracts website content and retrieves existing campaign performance insights.'
+      },
+      {
+        title: 'AI Marketing Research',
+        description:
+          'An LLM analyzes the business, its offerings, audience, pain points, and advertising performance to generate a structured marketing brief.'
+      },
+      {
+        title: 'Ad Concept Generation',
+        description:
+          'Generate multiple marketing angles, audience-focused messaging, and multilingual ad copy tailored to the business.'
+      },
+      {
+        title: 'AI Creative Generation',
+        description:
+          'Turn approved ad concepts into visual creatives using configurable image-generation providers.'
+      },
+      {
+        title: 'Campaign Creation',
+        description:
+          'Review and approve the generated creatives before creating campaigns, ad sets, and ads through the Meta Marketing API. Campaigns are created in a paused state, ensuring human control before advertising spend begins.'
+      }
+    ],
+    keyInsight:
+      'Campaigns are created in a paused state, ensuring human control before advertising spend begins.',
+    whatChanged: [
+      'Reduces repetitive campaign research and setup work.',
+      'Accelerates ad copy and creative production.',
+      'Makes campaign workflows more consistent and structured.',
+      'Enables businesses and agencies to manage campaign creation through one workflow.',
+      'Maintains human oversight over advertising decisions and campaign activation.'
+    ],
+    wouldDoDifferently: [
+      'Campaign generation and the publishing workflow are implemented; successful end-to-end ad publishing remains to be validated.'
+    ],
+    myContribution:
+      'Website content extraction and automated business discovery; Meta Marketing API integration for advertising insights and campaign management; LLM-powered marketing research and structured ad concept generation; schema-validated AI workflows using Zod; multi-provider AI integration for text and image generation; human-in-the-loop approvals and controlled campaign creation; and independent publishing error handling and execution tracking.',
+    footnote:
+      'Project Status: Proof of Concept (PoC). Campaign generation and the publishing workflow are implemented; successful end-to-end ad publishing remains to be validated.'
+  },
+  {
     slug: 'support-iq',
+    number: '06',
     title: 'SupportIQ — AI Customer Support Copilot',
     shortTitle: 'SupportIQ',
     kind: 'Project',
@@ -434,6 +518,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'event-management-system',
+    hidden: true,
     title: 'Queue-Based Event & Ticket Allocation System',
     shortTitle: 'Event Management System',
     kind: 'Project',
@@ -482,6 +567,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'ai-ads-campaign-manager',
+    hidden: true,
     title: 'AI-Powered Ads Campaign Manager',
     shortTitle: 'AI Ads Manager',
     kind: 'Project',
@@ -524,6 +610,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'drug-x',
+    hidden: true,
     title: 'DrugX — Drug Discovery Platform',
     shortTitle: 'DrugX',
     kind: 'Project',
@@ -625,6 +712,10 @@ export const education = {
   institution: 'Heritage Institute of Technology, West Bengal'
 };
 
+export const visibleCaseStudies: CaseStudy[] = caseStudies.filter(
+  (study) => !study.hidden
+);
+
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
-  return caseStudies.find((study) => study.slug === slug);
+  return visibleCaseStudies.find((study) => study.slug === slug);
 }

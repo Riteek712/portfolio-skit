@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { caseStudies, getCaseStudyBySlug } from "$lib/data/work";
+import { visibleCaseStudies, getCaseStudyBySlug } from "$lib/data/work";
 import type { PageLoad } from "./$types";
 
 export const load: PageLoad = ({ params }) => {
@@ -9,10 +9,12 @@ export const load: PageLoad = ({ params }) => {
     throw error(404, "Case study not found");
   }
 
-  const index = caseStudies.findIndex((item) => item.slug === study.slug);
-  const prevStudy = index > 0 ? caseStudies[index - 1] : null;
+  const index = visibleCaseStudies.findIndex((item) => item.slug === study.slug);
+  const prevStudy = index > 0 ? visibleCaseStudies[index - 1] : null;
   const nextStudy =
-    index < caseStudies.length - 1 ? caseStudies[index + 1] : null;
+    index < visibleCaseStudies.length - 1
+      ? visibleCaseStudies[index + 1]
+      : null;
 
   return {
     study,
