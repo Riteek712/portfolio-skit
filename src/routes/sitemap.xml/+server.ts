@@ -1,4 +1,4 @@
-import { caseStudies } from "$lib/data/work";
+import { visibleCaseStudies } from "$lib/data/work";
 import { SITE_URL } from "$lib/seo";
 import type { RequestHandler } from "./$types";
 
@@ -21,7 +21,7 @@ export const GET: RequestHandler = () => {
     <priority>${route.priority}</priority>
   </url>`
     ),
-    ...caseStudies.map(
+    ...visibleCaseStudies.map(
       (study) => `  <url>
     <loc>${SITE_URL}/work/${study.slug}</loc>
     <lastmod>${lastmod}</lastmod>

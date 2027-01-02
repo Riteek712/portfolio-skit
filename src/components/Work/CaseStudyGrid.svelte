@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { caseStudies, type CaseStudy } from "$lib/data/work";
+  import { visibleCaseStudies, type CaseStudy } from "$lib/data/work";
 
   type FilterOption = "All" | CaseStudy["kind"];
 
@@ -8,8 +8,8 @@
 
   $: filteredStudies =
     activeFilter === "All"
-      ? caseStudies
-      : caseStudies.filter((study) => study.kind === activeFilter);
+      ? visibleCaseStudies
+      : visibleCaseStudies.filter((study) => study.kind === activeFilter);
 
   function getStatusClasses(status: CaseStudy["status"]): string {
     switch (status) {
